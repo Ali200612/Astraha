@@ -1,0 +1,59 @@
+{
+  "id": "tmdb",
+  "display_name": "The Movie Database (TMDB v3)",
+  "enabled": true,
+  "base_url": "https://api.themoviedb.org/3",
+  "auth": {
+    "type": "bearer",
+    "env_var": "TMDB_BEARER_TOKEN",
+    "fallback_query_param": "api_key",
+    "fallback_env_var": "TMDB_API_KEY"
+  },
+  "rate_limit": {
+    "requests": 30,
+    "per_seconds": 10
+  },
+  "retry": {
+    "max_attempts": 4,
+    "timeout_sec": 20,
+    "backoff_base_sec": 1.5
+  },
+  "cache_ttl_days": {
+    "ended": 30,
+    "returning": 3,
+    "search": 7
+  },
+  "default_params": {
+    "language": "ar-SA",
+    "include_adult": false
+  },
+  "endpoints": {
+    "search_tv": "/search/tv",
+    "tv_details": "/tv/{id}?append_to_response=alternative_titles,translations",
+    "tv_season": "/tv/{id}/season/{season_num}",
+    "tv_changes": "/tv/changes",
+    "search_movie": "/search/movie",
+    "movie_details": "/movie/{id}?append_to_response=alternative_titles,translations",
+    "collection_details": "/collection/{id}"
+  },
+  "field_mapping": {
+    "search_results": "results",
+    "external_id": "id",
+    "title": "name",
+    "movie_title": "title",
+    "original_title": "original_name",
+    "movie_original_title": "original_title",
+    "status": "status",
+    "first_air_date": "first_air_date",
+    "release_date": "release_date",
+    "number_of_seasons": "number_of_seasons",
+    "number_of_episodes": "number_of_episodes",
+    "next_episode_date": "next_episode_to_air.air_date",
+    "vote_average": "vote_average",
+    "collection_id": "belongs_to_collection.id",
+    "alt_titles_tv": "alternative_titles.results",
+    "alt_titles_movie": "alternative_titles.titles",
+    "translations": "translations.translations",
+    "season_episodes": "episodes"
+  }
+}

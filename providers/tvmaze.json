@@ -1,0 +1,41 @@
+{
+  "id": "tvmaze",
+  "display_name": "TVMaze Public API (Fallback)",
+  "enabled": true,
+  "base_url": "https://api.tvmaze.com",
+  "auth": {
+    "type": "none"
+  },
+  "rate_limit": {
+    "requests": 20,
+    "per_seconds": 10
+  },
+  "retry": {
+    "max_attempts": 4,
+    "timeout_sec": 20,
+    "backoff_base_sec": 2.0
+  },
+  "cache_ttl_days": {
+    "ended": 30,
+    "returning": 3,
+    "search": 7
+  },
+  "endpoints": {
+    "search_tv": "/search/shows",
+    "tv_details": "/shows/{id}?embed[]=episodes&embed[]=akas",
+    "tv_episodes": "/shows/{id}/episodes",
+    "updates": "/updates/shows"
+  },
+  "field_mapping": {
+    "search_results": "",
+    "search_item_root": "show",
+    "external_id": "id",
+    "title": "name",
+    "original_title": "name",
+    "status": "status",
+    "first_air_date": "premiered",
+    "vote_average": "rating.average",
+    "embedded_episodes": "_embedded.episodes",
+    "embedded_akas": "_embedded.akas"
+  }
+}

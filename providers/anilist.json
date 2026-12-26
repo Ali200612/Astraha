@@ -1,0 +1,28 @@
+{
+  "id": "anilist",
+  "display_name": "AniList GraphQL API (Anime Primary/Fallback)",
+  "enabled": true,
+  "protocol": "graphql",
+  "base_url": "https://graphql.anilist.co",
+  "auth": {
+    "type": "none"
+  },
+  "rate_limit": {
+    "requests": 30,
+    "per_seconds": 60
+  },
+  "retry": {
+    "max_attempts": 4,
+    "timeout_sec": 25,
+    "backoff_base_sec": 2.0
+  },
+  "cache_ttl_days": {
+    "ended": 30,
+    "returning": 2,
+    "search": 7
+  },
+  "queries": {
+    "search_anime": "query ($search: String) { Page(page: 1, perPage: 5) { media(search: $search, type: ANIME) { id title { romaji english native } synonyms format status episodes startDate { year } averageScore nextAiringEpisode { episode airingAt } relations { edges { relationType node { id type title { romaji english } format episodes status } } } } } }",
+    "anime_by_id": "query ($id: Int) { Media(id: $id, type: ANIME) { id title { romaji english native } synonyms format status episodes startDate { year } averageScore nextAiringEpisode { episode airingAt } relations { edges { relationType node { id type title { romaji english } format episodes status } } } } }"
+  }
+}

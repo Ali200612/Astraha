@@ -1,0 +1,8 @@
+{
+  // إعدادات Kilo Code لمشروع Istiraha Suite (v3.2.0)
+  // تُحمَّل AGENTS.md تلقائياً، ويضيف هذا الملف أي قواعد إضافية داخل .kilo/rules/
+  "instructions": [
+    "AGENTS.md",
+    ".kilo/rules/*.md"
+  ]
+}
