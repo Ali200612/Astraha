@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+*.env.local
+clients/*/client.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Runtime data & logs
+clients/*/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.jsonl
+*.tmp
+PAUSE.flag
+export_checkpoint.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
